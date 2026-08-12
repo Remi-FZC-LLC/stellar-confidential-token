@@ -1,0 +1,7 @@
+# Pin the whole workspace to Rust stable with the Soroban wasm target.
+# `stellar contract build` and `cargo +stable` both honor this file, so the
+# machine's older default toolchain is never used for these contracts.
+[toolchain]
+channel = "stable"
+targets = ["wasm32v1-none"]
+components = ["rustfmt", "clippy", "rust-src"]

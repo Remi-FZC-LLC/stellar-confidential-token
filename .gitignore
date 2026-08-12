@@ -1,0 +1,20 @@
+# Rust / Soroban build output
+target/
+**/target/
+
+# Node (deploy tooling)
+node_modules/
+*.log
+
+# Deploy artifacts & secrets — NEVER commit these
+deployments/*.json
+.soroban/
+.env
+.env.*
+!.env.example
+*.mnemonic
+*.secret
+auditor-key.json
+
+# OS
+.DS_Store
