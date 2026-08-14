@@ -68,3 +68,6 @@ impl ConfidentialVerifier for RemiProofVerifier {
 
 #[contractimpl(contracttrait)]
 impl AccessControl for RemiProofVerifier {}
+
+#[cfg(test)]
+mod test;

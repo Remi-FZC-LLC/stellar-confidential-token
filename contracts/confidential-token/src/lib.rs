@@ -64,3 +64,6 @@ impl RemiConfidentialToken {
 impl ConfidentialToken for RemiConfidentialToken {
     type Hooks = NoHooks;
 }
+
+#[cfg(test)]
+mod test;

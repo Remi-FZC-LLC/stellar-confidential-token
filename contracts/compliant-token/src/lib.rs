@@ -113,3 +113,6 @@ impl ConfidentialCompliance for RemiCompliantToken {
 
 #[contractimpl(contracttrait)]
 impl Ownable for RemiCompliantToken {}
+
+#[cfg(test)]
+mod test;

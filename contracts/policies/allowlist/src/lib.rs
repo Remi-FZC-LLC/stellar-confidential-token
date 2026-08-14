@@ -62,3 +62,6 @@ impl Policy for RemiAllowlist {
 
 #[contractimpl(contracttrait)]
 impl Ownable for RemiAllowlist {}
+
+#[cfg(test)]
+mod test;

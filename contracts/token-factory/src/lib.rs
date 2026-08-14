@@ -150,6 +150,9 @@ impl RemiTokenFactory {
     }
 }
 
+#[cfg(test)]
+mod test;
+
 /// Reads a stored WASM hash; panics if the factory was not configured with one.
 fn read_wasm(e: &Env, key: FactoryStorageKey) -> BytesN<32> {
     e.storage().instance().get(&key).expect("factory wasm hash not set")

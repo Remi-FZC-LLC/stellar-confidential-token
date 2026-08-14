@@ -59,3 +59,6 @@ impl ConfidentialAuditor for RemiAuditorRegistry {
 
 #[contractimpl(contracttrait)]
 impl AccessControl for RemiAuditorRegistry {}
+
+#[cfg(test)]
+mod test;
