@@ -1,0 +1,25 @@
+# Copied from OpenZeppelin stellar-contracts v0.8.0 (ddc327e),
+# examples/confidential/allowlist-policy/Cargo.toml. MIT, (c) OpenZeppelin.
+[package]
+name = "remura-confidential-allowlist"
+edition.workspace = true
+license.workspace = true
+publish = false
+version.workspace = true
+
+[package.metadata.stellar]
+cargo_inherit = true
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+stellar-access = { workspace = true }
+stellar-confidential = { workspace = true }
+stellar-macros = { workspace = true }
+stellar-tokens = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

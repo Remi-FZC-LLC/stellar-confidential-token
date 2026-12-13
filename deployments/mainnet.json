@@ -1,0 +1,173 @@
+{
+  "network": "mainnet",
+  "networkPassphrase": "Public Global Stellar Network ; September 2015",
+  "rpcUrl": "https://mainnet.stellar.validationcloud.io",
+  "contracts": {
+    "verifier": "CARRN6VURPPLNO2PGHERBD5IMGSBJT4DGECFKBJP7TWOCPOP4SJVIKXF",
+    "auditorRegistry": "CCS2242HA3OB5F7NBYGEHK63YQWKLKCUOXHFRZ4DKPPD6VUIRQ46RJOC",
+    "token": "CBMEYDHUGZRLMDI5H6URYGZ2XNBBQDQG7C6Z3JXYRMTADX6F24RXVDW4"
+  },
+  "wasmHashes": {
+    "verifier": "f6ca9bcf48d84f421bb487f0b521e3b091c608a1077662423ec951eff239f628",
+    "auditor": "b8b247677b7d8148a4f82fabebf787eb0a43f995373adb6cc6e9d3564952c137",
+    "token": "c8464491d0a9e1d3f0b26ec2d1a7d1fa8aae4601cacad8b732c935711a136cd3"
+  },
+  "verificationKeys": {
+    "register": {
+      "circuitType": 0,
+      "sha256": "f994f89b761fac6905926971ab43a60928e39449dbabe934c32d3e13540c3f51"
+    },
+    "withdraw": {
+      "circuitType": 1,
+      "sha256": "9af904154ad8a92861cb2064e499d777ef571a3144636f549263fe8f5a28af74"
+    },
+    "transfer": {
+      "circuitType": 2,
+      "sha256": "cd77164631a37072d9ef85413b63f12dbaf7720a7c9069afc07277b02932b963"
+    },
+    "spender_transfer": {
+      "circuitType": 3,
+      "sha256": "c979e925ba265e207dd0de919dc29577e270bf7f75340a487e0d1b6396394ddc"
+    },
+    "set_spender": {
+      "circuitType": 4,
+      "sha256": "8e5fc7db817e6ba1a536f9b1f98bc75e64ce14e35f636d7f05ca22ed7a8fd656"
+    }
+  },
+  "clawbackVkRegistered": false,
+  "ozStellarContracts": {
+    "tag": "v0.8.0",
+    "commit": "ddc327eb92d63709436da3a8455f641c2d5476c5"
+  },
+  "toolchain": {
+    "stellarCli": "stellar 30.0.1 (f2a7b74175c34585f3b30a1abf42a2d41cbcc390)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  },
+  "source": {
+    "gitCommit": "90cf76737e8caa9071524bc828d41d2f216488d8"
+  },
+  "admin": "GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG",
+  "roles": {
+    "verifier": {
+      "admin": null,
+      "manager": null
+    },
+    "auditorRegistry": {
+      "admin": "GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG",
+      "manager": "GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG"
+    },
+    "token": {
+      "admin": "GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG",
+      "freezer": "GAVMP5AG4QK7O7GI67JUTO5MFB74TGDVHHI43KZW3LAXVGZAVR6IOISG",
+      "config_manager": "GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG",
+      "clawback": null
+    }
+  },
+  "deployer": "GCNMJTDBLWGXFYOFQZFY6SNBH3UEPECXBMZTT3JJXZ7M2EVT67RNRBFS",
+  "auditor": {
+    "id": 0,
+    "publicKey": "29c42dd0db3884ea66c0024661ef40724c3c972f257fcdb93d1fbcb8191b33670b94d1cb26f0a3023fe187e2860cfc4d5b33fdb17bbc10d970ae421e1317717a",
+    "curve": "grumpkin",
+    "convention": "K_aud = k*H"
+  },
+  "usdc": {
+    "code": "USDC",
+    "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+    "sacId": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
+  },
+  "compliance": {
+    "policy": null,
+    "sac_passthrough": true
+  },
+  "vkUpdateRenounced": true,
+  "deployLedger": 65934585,
+  "deployedAt": "2026-12-11T04:43:13Z",
+  "firstDeployLedger": 65934569,
+  "firstDeployedAt": "2026-12-11T04:41:53Z",
+  "deployTxs": {
+    "verifier": "9b3cc25c736809a617ba0034b8d3ec82cb80f45c09f5fb22bf904b421276fbf9",
+    "auditorRegistry": "d2e8448bf35c2143cb4d9b6205056eb4b9de22c1cb2d504025f4ffd863ce9d9e",
+    "token": "94155c509418c20e6e45fe3e811875b982f493ef0e7e360f9c561ffef8aedff4"
+  },
+  "ttl": {
+    "latestLedger": 65934630,
+    "entries": {
+      "verifier.instance": {
+        "liveUntil": 69044997,
+        "remainingLedgers": 3110367
+      },
+      "auditor.instance": {
+        "liveUntil": 69044999,
+        "remainingLedgers": 3110369
+      },
+      "token.instance": {
+        "liveUntil": 69045001,
+        "remainingLedgers": 3110371
+      },
+      "usdc_sac.instance": {
+        "liveUntil": 69045003,
+        "remainingLedgers": 3110373
+      },
+      "verifier.code": {
+        "liveUntil": 69045004,
+        "remainingLedgers": 3110374
+      },
+      "auditor.code": {
+        "liveUntil": 69045006,
+        "remainingLedgers": 3110376
+      },
+      "token.code": {
+        "liveUntil": 69045008,
+        "remainingLedgers": 3110378
+      },
+      "auditor.key_0": {
+        "liveUntil": 69045009,
+        "remainingLedgers": 3110379
+      },
+      "auditor.role.manager.has": {
+        "liveUntil": 69045011,
+        "remainingLedgers": 3110381
+      },
+      "auditor.role.manager.member0": {
+        "liveUntil": 69045013,
+        "remainingLedgers": 3110383
+      },
+      "auditor.role.manager.count": {
+        "liveUntil": 69045014,
+        "remainingLedgers": 3110384
+      },
+      "token.role.freezer.has": {
+        "liveUntil": 69045015,
+        "remainingLedgers": 3110385
+      },
+      "token.role.freezer.member0": {
+        "liveUntil": 69045017,
+        "remainingLedgers": 3110387
+      },
+      "token.role.freezer.count": {
+        "liveUntil": 69045020,
+        "remainingLedgers": 3110390
+      },
+      "token.role.config_manager.has": {
+        "liveUntil": 69045022,
+        "remainingLedgers": 3110392
+      },
+      "token.role.config_manager.member0": {
+        "liveUntil": 69045024,
+        "remainingLedgers": 3110394
+      },
+      "token.role.config_manager.count": {
+        "liveUntil": 69045026,
+        "remainingLedgers": 3110396
+      },
+      "auditor.existing_roles": {
+        "liveUntil": 69045028,
+        "remainingLedgers": 3110398
+      },
+      "token.existing_roles": {
+        "liveUntil": 69045029,
+        "remainingLedgers": 3110399
+      }
+    }
+  }
+}
