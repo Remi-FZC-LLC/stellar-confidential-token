@@ -1,7 +1,10 @@
-# Pin the whole workspace to Rust stable with the Soroban wasm target.
-# `stellar contract build` and `cargo +stable` both honor this file, so the
-# machine's older default toolchain is never used for these contracts.
+# OpenZeppelin stellar-contracts v0.8.0 (ddc327e) only pins `channel = "stable"`.
+# We pin the stable release current on the tag date (2026-10-20): 1.99.1
+# (released 2026-10-13), so the wasm hashes in WASM_SHA256SUMS reproduce.
+# The rustc version is embedded in each wasm's `rsver` meta, so changing this
+# pin changes every hash. soroban-sdk 28 requires >= 1.91.
 [toolchain]
-channel = "stable"
+channel = "1.99.1"
 targets = ["wasm32v1-none"]
 components = ["rustfmt", "clippy", "rust-src"]
+profile = "minimal"

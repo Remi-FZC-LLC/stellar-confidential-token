@@ -1,59 +1,51 @@
-Remi Confidential Token (stellar-confidential-token)
+Remura confidential token contracts (stellar-confidential-token)
 Copyright (c) 2026 PravicaInc (Remi)
 
-This product is licensed under the MIT License (see LICENSE).
+This repository is licensed under the MIT License (see LICENSE).
 
-It builds on, and depends directly on, third-party open-source software. The
-contracts in this repository are thin wrappers; the confidential-token
-protocol, the zero-knowledge proof verification, the access-control and
-compliance machinery, and the compiled circuit artifacts are the work of the
-upstream projects below. Their copyright notices and MIT license terms are
-preserved here and reproduced in full in THIRD-PARTY-LICENSES.md.
+The contract sources in this repository are not original work. They are
+copies of OpenZeppelin's example contracts, unmodified apart from an
+attribution header, and the verification keys are copied unmodified from the
+same release. Every copied file keeps an attribution header naming its
+upstream path and commit. OpenZeppelin's copyright notice and license text
+are reproduced in full in THIRD-PARTY-LICENSES.md.
 
 ================================================================================
-1. OpenZeppelin Stellar Contracts  (Rust crates: stellar-tokens,
-   stellar-access, stellar-macros, and transitive stellar-* crates)
+1. OpenZeppelin Stellar Contracts, v0.8.0
 ================================================================================
 Copyright (c) 2024 OpenZeppelin
 License: MIT
 Source:  https://github.com/OpenZeppelin/stellar-contracts
-Pinned:  branch feat/confidential-verifier-ultrahonk,
-         commit 539968f158e0d779f584de2821090f715a3b25e1
+Pinned:  tag v0.8.0, commit ddc327eb92d63709436da3a8455f641c2d5476c5
 
-   Provides the ConfidentialToken implementation and its NoHooks / ComplianceHooks
-   extensions, the ConfidentialVerifier and ConfidentialAuditor registry traits +
-   storage, the fungible AllowList / BlockList policy primitives, and the
-   access-control / ownable / role macros that our wrapper contracts instantiate.
+   Copied into this repository (with an attribution header):
+     verifier/   <- examples/confidential/verifier
+     auditor/    <- examples/confidential/auditor
+     token/      <- examples/confidential/compliant-token
+     allowlist/  <- examples/confidential/allowlist-policy
+     vks/        <- packages/confidential/circuits/vks (unmodified)
+
+   Used as git dependencies at the same commit (not copied): stellar-confidential,
+   stellar-access, stellar-macros, stellar-contract-utils, stellar-tokens.
 
 ================================================================================
-2. Nethermind rs-soroban-ultrahonk  (Rust crate: ultrahonk_soroban_verifier)
+2. Nethermind rs-soroban-ultrahonk (crate ultrahonk_soroban_verifier 0.1.0)
 ================================================================================
-Copyright (c) 2025 Changmin Cho (Nethermind)
-License: MIT
+License: MIT OR Apache-2.0
 Source:  https://github.com/NethermindEth/rs-soroban-ultrahonk
-Pinned:  commit 661db07200f890b1bd9a7349ed787c70a706dd12
-         (resolved transitively through OpenZeppelin/stellar-contracts)
+         (license and copyright notices: LICENSE-MIT and LICENSE-APACHE in
+         that repository and in the crate)
+Pinned:  crates.io ultrahonk_soroban_verifier 0.1.0 (Cargo.lock checksum
+         63ad166fd0d4fcecdddd094a92e496eb2d815bc1694d5f22a7aac63fc5de95d8;
+         built from git tag ultrahonk_soroban_verifier-v0.1.0,
+         commit 9aae9581eab7bc4c69209c0322e54e119ed3180e),
+         resolved through stellar-confidential.
 
-   The on-chain UltraHonk zero-knowledge proof verifier backend that the
-   proof-verifier contract runs inside `verify_proof`. It uses a keccak256
-   Fiat–Shamir transcript, so all verification keys and proofs must be generated
-   with a keccak transcript.
+   The UltraHonk proof verifier backend that the verifier contract runs in
+   `verify_proof`. It is a build dependency fetched by Cargo; its source is
+   not copied here and no compiled wasm is committed, so it is not
+   redistributed by this repository.
 
-================================================================================
-3. Compiled circuit artifacts + verification keys  (circuits/)
-================================================================================
-Copyright (c) 2024 OpenZeppelin  (and, for the disclosure circuits, the
-authors of the confidential-token reference implementation)
-License: MIT
-
-   The prebuilt Noir/UltraHonk circuit bytecode (circuits/*.json), the pinned
-   on-chain verification keys (circuits/vks/*.vk.bin), and the off-chain
-   selective-disclosure artifacts (circuits/disclosure/*) are compiled outputs
-   of the upstream circuits. We redistribute the compiled artifacts unmodified
-   because the toolchain that produces them (nargo + bb) is not part of this
-   repository. See circuits/ATTRIBUTION.md for the exact provenance and the
-   mandatory keccak transcript requirement.
-
-The deploy tooling (scripts/) has no third-party runtime dependencies:
-scripts/gen-auditor-key.mjs implements the small amount of Grumpkin field/curve
-arithmetic it needs with plain BigInt, using only Node's built-in crypto.
+Other build dependencies (soroban-sdk and the rest of Cargo.lock) are fetched
+by Cargo under their own licenses and are not redistributed in this
+repository.

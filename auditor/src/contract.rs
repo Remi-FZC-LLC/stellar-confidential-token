@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MIT
+// Copied from OpenZeppelin stellar-contracts v0.8.0
+// (commit ddc327eb92d63709436da3a8455f641c2d5476c5),
+// examples/confidential/auditor/src/contract.rs. Copyright (c) 2024 OpenZeppelin.
+// Remura changes: none
+//! Confidential Auditor Example Contract.
+
+use soroban_sdk::{contract, contractimpl, symbol_short, Address, BytesN, Env, Symbol, Vec};
+use stellar_access::access_control::{self as access_control, AccessControl};
+use stellar_confidential::auditor::{storage as auditor, ConfidentialAuditor};
+use stellar_macros::only_role;
+
+const MANAGER_ROLE: Symbol = symbol_short!("manager");
+
+#[contract]
+pub struct ConfidentialAuditorContract;
+
+#[contractimpl]
+impl ConfidentialAuditorContract {
+    pub fn __constructor(e: &Env, admin: Address, manager: Address) {
+        access_control::set_admin(e, &admin);
+        access_control::grant_role_no_auth(e, &manager, &MANAGER_ROLE, &admin);
+    }
+}
+
+#[contractimpl(contracttrait)]
+impl ConfidentialAuditor for ConfidentialAuditorContract {
+    #[only_role(operator, "manager")]
+    fn register_key(e: &Env, auditor_id: u32, point: BytesN<64>, operator: Address) {
+        auditor::register_key(e, auditor_id, &point);
+    }
+
+    #[only_role(operator, "manager")]
+    fn rotate_key(e: &Env, auditor_id: u32, new_point: BytesN<64>, operator: Address) {
+        auditor::rotate_key(e, auditor_id, &new_point);
+    }
+}
+
+#[contractimpl(contracttrait)]
+impl AccessControl for ConfidentialAuditorContract {}

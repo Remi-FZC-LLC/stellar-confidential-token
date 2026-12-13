@@ -1,62 +1,30 @@
-# Remi Confidential Token — Soroban contract workspace.
+# Remura confidential token stack (Stellar).
 #
-# This workspace contains Remi's own thin, deployable wrapper contracts for a
-# confidential-token suite on Stellar. The heavy lifting — the confidential
-# balance arithmetic (Pedersen commitments on Grumpkin), the UltraHonk proof
-# verification, access control, and the compliance/policy machinery — lives in
-# the upstream MIT libraries we depend on directly:
-#
-#   * OpenZeppelin `stellar-contracts` (confidential-token, access, macros),
-#     pinned to the `feat/confidential-verifier-ultrahonk` branch at the exact
-#     validated commit `539968f`. NOT published to crates.io; consumed as a git
-#     dependency. The UltraHonk verifier backend it pulls in transitively is
-#     Nethermind's `rs-soroban-ultrahonk` (pinned by that repo's own lockfile to
-#     rev `661db07`).
-#
-# We do not reimplement any of the cryptography; we own the wrapper contracts,
-# their naming, configuration, packaging, and deployment.
-#
-# BUILD NOTE: these contracts MUST be compiled with `stellar contract build`
-# (stellar-cli >= 25.2), not plain `cargo build`. `stellar-tokens` transitively
-# enables soroban-sdk's `experimental_spec_shaking_v2` feature, which only the
-# stellar-cli build path handles. See scripts/build.sh.
-#
-# SPDX-License-Identifier: MIT
-
+# The four contracts are copies of OpenZeppelin stellar-contracts v0.8.0
+# examples (examples/confidential/{verifier,auditor,compliant-token,allowlist-policy}), with
+# every library crate pinned to the same git commit as the tag.
 [workspace]
 resolver = "2"
-members = [
-    "contracts/confidential-token",
-    "contracts/compliant-token",
-    "contracts/proof-verifier",
-    "contracts/auditor-registry",
-    "contracts/token-factory",
-    "contracts/policies/allowlist",
-    "contracts/policies/blocklist",
-]
+members = ["verifier", "auditor", "token", "allowlist"]
 
 [workspace.package]
 edition = "2021"
-version = "0.1.0"
 license = "MIT"
-authors = ["Remi (PravicaInc)"]
-repository = "https://github.com/pravica/stellar-confidential-token"
+publish = false
+version = "0.8.0"
 
 [workspace.dependencies]
-# Protocol 26 SDK — the version the OZ `feat/confidential-verifier-ultrahonk`
-# branch was validated against. Built with stellar-cli 27.x, which builds
-# protocol-26 SDK contracts without issue.
-soroban-sdk = { version = "26.0.0" }
+# Must match OZ v0.8.0's workspace pin (Cargo.toml: soroban-sdk = "28.0.0").
+soroban-sdk = "28.0.0"
 
-# OpenZeppelin stellar-contracts, pinned by exact commit (not just branch) so a
-# clean checkout always resolves the validated code. The transitive
-# ultrahonk-soroban-verifier git rev is resolved through this repo's own
-# workspace and need not be redeclared here.
-stellar-access = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "539968f158e0d779f584de2821090f715a3b25e1" }
-stellar-macros = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "539968f158e0d779f584de2821090f715a3b25e1" }
-stellar-tokens = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "539968f158e0d779f584de2821090f715a3b25e1" }
+# OpenZeppelin stellar-contracts, tag v0.8.0 == ddc327eb92d63709436da3a8455f641c2d5476c5
+stellar-access = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "ddc327eb92d63709436da3a8455f641c2d5476c5" }
+stellar-confidential = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "ddc327eb92d63709436da3a8455f641c2d5476c5" }
+stellar-contract-utils = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "ddc327eb92d63709436da3a8455f641c2d5476c5" }
+stellar-macros = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "ddc327eb92d63709436da3a8455f641c2d5476c5" }
+stellar-tokens = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "ddc327eb92d63709436da3a8455f641c2d5476c5" }
 
-# Soroban release profile: optimize for wasm code size and determinism.
+# Identical to OZ v0.8.0's release profile.
 [profile.release]
 opt-level = "z"
 overflow-checks = true

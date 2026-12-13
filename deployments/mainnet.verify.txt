@@ -1,0 +1,44 @@
+# verify, mainnet, --expect mainnet, latest ledger 65934638
+ok    verifier CARRN6VURPPLNO2PGHERBD5IMGSBJT4DGECFKBJP7TWOCPOP4SJVIKXF on-chain wasm sha256 (contracts/WASM_SHA256SUMS) -> f6ca9bcf48d84f421bb487f0b521e3b091c608a1077662423ec951eff239f628
+ok    verifier wasm sha256 vs deployment record -> f6ca9bcf48d84f421bb487f0b521e3b091c608a1077662423ec951eff239f628
+ok    auditor CCS2242HA3OB5F7NBYGEHK63YQWKLKCUOXHFRZ4DKPPD6VUIRQ46RJOC on-chain wasm sha256 (contracts/WASM_SHA256SUMS) -> b8b247677b7d8148a4f82fabebf787eb0a43f995373adb6cc6e9d3564952c137
+ok    auditor wasm sha256 vs deployment record -> b8b247677b7d8148a4f82fabebf787eb0a43f995373adb6cc6e9d3564952c137
+ok    token CBMEYDHUGZRLMDI5H6URYGZ2XNBBQDQG7C6Z3JXYRMTADX6F24RXVDW4 on-chain wasm sha256 (contracts/WASM_SHA256SUMS) -> c8464491d0a9e1d3f0b26ec2d1a7d1fa8aae4601cacad8b732c935711a136cd3
+ok    token wasm sha256 vs deployment record -> c8464491d0a9e1d3f0b26ec2d1a7d1fa8aae4601cacad8b732c935711a136cd3
+ok    verifier get_verification_key(0/register) -> sha256 f994f89b761fac6905926971ab43a60928e39449dbabe934c32d3e13540c3f51 matches contracts/vks/register.vk.bin
+ok    verifier get_verification_key(1/withdraw) -> sha256 9af904154ad8a92861cb2064e499d777ef571a3144636f549263fe8f5a28af74 matches contracts/vks/withdraw.vk.bin
+ok    verifier get_verification_key(2/transfer) -> sha256 cd77164631a37072d9ef85413b63f12dbaf7720a7c9069afc07277b02932b963 matches contracts/vks/transfer.vk.bin
+ok    verifier get_verification_key(3/spender_transfer) -> sha256 c979e925ba265e207dd0de919dc29577e270bf7f75340a487e0d1b6396394ddc matches contracts/vks/spender_transfer.vk.bin
+ok    verifier get_verification_key(4/set_spender) -> sha256 8e5fc7db817e6ba1a536f9b1f98bc75e64ce14e35f636d7f05ca22ed7a8fd656 matches contracts/vks/set_spender.vk.bin
+ok    verifier get_verification_key(100/clawback) (absent = VerificationKeyNotRegistered #3401) -> absent
+ok    verifier get_admin (renounced) -> null
+ok    verifier get_role_member_count(manager) (renounced) -> 0
+ok    token get_admin -> GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG
+ok    auditor get_admin -> GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG
+ok    auditor get_key(0) -> 29c42dd0db3884ea66c0024661ef40724c3c972f257fcdb93d1fbcb8191b33670b94d1cb26f0a3023fe187e2860cfc4d5b33fdb17bbc10d970ae421e1317717a
+ok    auditor get_role_member_count(manager) -> 1
+ok    auditor has_role(GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG,manager) -> 0
+info  token compliance_config -> {"policy":null,"sac_passthrough":true}
+info  token get_existing_roles -> ["freezer","config_manager"]
+ok    token freezer member_count (holder GAVMP5AG4QK7O7GI67JUTO5MFB74TGDVHHI43KZW3LAXVGZAVR6IOISG) -> 1
+ok    token has_role(GAVMP5AG4QK7O7GI67JUTO5MFB74TGDVHHI43KZW3LAXVGZAVR6IOISG,freezer) -> 0
+ok    token has_role(deployer,freezer) -> null
+ok    token config_manager member_count (holder GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG) -> 1
+ok    token has_role(GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG,config_manager) -> 0
+ok    token has_role(deployer,config_manager) -> null
+ok    token clawback member_count (not granted) -> 0
+ok    token has_role(deployer,clawback) -> null
+ok    usdc sac id (USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN) -> CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75
+ok    token instance storage UnderlyingAsset -> CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75
+ok    token instance storage Verifier -> CARRN6VURPPLNO2PGHERBD5IMGSBJT4DGECFKBJP7TWOCPOP4SJVIKXF
+ok    token instance storage Auditor -> CCS2242HA3OB5F7NBYGEHK63YQWKLKCUOXHFRZ4DKPPD6VUIRQ46RJOC
+info  usdc sac CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 name -> "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+info  token is_frozen(admin) -> false
+ok    mainnet: token clawback member_count -> 0
+ok    mainnet: token compliance_config policy -> null
+ok    mainnet: no allowlist / deny-all recorded -> none
+ok    mainnet: token compliance_config sac_passthrough -> true
+ok    mainnet: freezer (GAVMP5AG4QK7O7GI67JUTO5MFB74TGDVHHI43KZW3LAXVGZAVR6IOISG) is not the admin; has_role(admin,freezer) -> null
+ok    mainnet: token config_manager is the admin -> GCILSMVUOUEPYFNY5EDVBOL4P4YGELKZLMZOHL2VL5OD54NJG5BC5EZG
+info  ttl -> {"latestLedger":65934641,"entries":{"verifier.instance":{"liveUntil":69044997,"remainingLedgers":3110356},"auditor.instance":{"liveUntil":69044999,"remainingLedgers":3110358},"token.instance":{"liveUntil":69045001,"remainingLedgers":3110360},"usdc_sac.instance":{"liveUntil":69045003,"remainingLedgers":3110362},"verifier.code":{"liveUntil":69045004,"remainingLedgers":3110363},"auditor.code":{"liveUntil":69045006,"remainingLedgers":3110365},"token.code":{"liveUntil":69045008,"remainingLedgers":3110367},"auditor.key_0":{"liveUntil":69045009,"remainingLedgers":3110368},"auditor.role.manager.has":{"liveUntil":69045011,"remainingLedgers":3110370},"auditor.role.manager.member0":{"liveUntil":69045013,"remainingLedgers":3110372},"auditor.role.manager.count":{"liveUntil":69045014,"remainingLedgers":3110373},"token.role.freezer.has":{"liveUntil":69045015,"remainingLedgers":3110374},"token.role.freezer.member0":{"liveUntil":69045017,"remainingLedgers":3110376},"token.role.freezer.count":{"liveUntil":69045020,"remainingLedgers":3110379},"token.role.config_manager.has":{"liveUntil":69045022,"remainingLedgers":3110381},"token.role.config_manager.member0":{"liveUntil":69045024,"remainingLedgers":3110383},"token.role.config_manager.count":{"liveUntil":69045026,"remainingLedgers":3110385},"auditor.existing_roles":{"liveUntil":69045028,"remainingLedgers":3110387},"token.existing_roles":{"liveUntil":69045029,"remainingLedgers":3110388}}}
+# verify passed (--expect mainnet)
